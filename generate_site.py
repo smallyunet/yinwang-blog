@@ -1072,6 +1072,38 @@ def process_archives():
         .navbar-brand { font-size: 20px; font-weight: bold; }
         .navbar-nav > li > a { font-size: 20px; }
         body.mobile .navbar-nav > li > a { font-size: 17px; line-height: 24px; }
+
+        /* Article navigation must not inherit the oversized homepage header. */
+        body:has(> #main-content.inner) { padding-top: 64px; }
+        body:has(> #main-content.inner) .navbar { min-height: 48px; }
+        body:has(> #main-content.inner) .navbar-brand {
+            height: 48px;
+            padding: 14px 16px;
+            font-size: 18px;
+            line-height: 20px;
+        }
+        body:has(> #main-content.inner) .navbar-nav > li > a {
+            padding: 14px 16px;
+            font-size: 16px;
+            line-height: 20px;
+        }
+        body:has(> #main-content.inner) .version-menu-trigger {
+            min-height: 36px;
+            margin: 6px 0;
+            padding: 5px 12px;
+            line-height: 24px;
+        }
+        body:has(> #main-content.inner) > .inner { padding-top: 24px; }
+        #main-content.inner .article-title { margin-top: 0; margin-bottom: 24px; }
+        body.mobile:has(> #main-content.inner) { padding-top: 0; }
+        body.mobile:has(> #main-content.inner) .navbar {
+            margin: 0 0 16px;
+            padding: 0;
+            border-radius: 0;
+        }
+        body.mobile:has(> #main-content.inner) #navbar-bs { margin-top: 0; padding-top: 0; }
+        body.mobile:has(> #main-content.inner) .nav > li { padding: 0; }
+        body:has(> #main-content.inner) .navbar-toggle { margin-top: 7px; margin-bottom: 7px; }
         
         /* Reduce gap between navbar and content */
         div.outer { margin-top: 30px; }
